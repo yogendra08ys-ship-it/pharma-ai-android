@@ -1,33 +1,19 @@
-# PHARMA AI — Android APK project
+# PHARMA AI Android APK project
 
-यह ZIP आपके दिए हुए React JSX ऐप को Vite + Capacitor प्रोजेक्ट में रखती है। Android APK GitHub Actions के cloud computer पर बनेगा; आपके फोन में Android Studio की जरूरत नहीं है।
+यह React ऐप को Capacitor Android wrapper में पैक करने वाला प्रोजेक्ट है। APK GitHub Actions से बनेगी।
 
-## फोन से APK बनाने के चरण
+## Android मोबाइल से GitHub पर अपलोड
+1. इस ZIP को Extract करें।
+2. GitHub में नया repository बनाएं: `PHARMA-AI-Android` (Public या Private)।
+3. Repository के अंदर **Add file → Upload files** चुनें।
+4. Extract किए हुए `PHARMA_AI_Android_Project` फोल्डर के अंदर की सभी फाइलें/फोल्डर अपलोड करें। ध्यान रहे कि `package.json`, `src`, `.github` आदि सीधे repository के मुख्य पेज पर दिखें; पूरा parent folder एक अतिरिक्त स्तर में न रहे।
+5. Commit changes करें।
+6. Repository में **Actions** टैब खोलें। `Build PHARMA AI Android APK` workflow चलेगा। पहली बार जरूरत पड़े तो workflow खोलकर **Run workflow** दबाएं।
+7. सफल run के बाद नीचे **Artifacts** में `PHARMA-AI-debug-APK` डाउनलोड करें। ZIP के अंदर `app-debug.apk` होगा।
 
-1. ZIP को extract करें।
-2. GitHub पर नया **Public या Private repository** बनाएं।
-3. Extract किए हुए folder के अंदर की सभी files/folders repository के root में upload करें। `src` और `.github` folders भी जरूर upload हों।
-4. GitHub repository में **Actions** tab खोलें।
-5. अगर पहली बार Actions बंद हों, तो **I understand my workflows, go ahead and enable them** दबाएं।
-6. `Build PHARMA AI APK` workflow चुनें और **Run workflow** दबाएं (या `main` पर files upload करने से build अपने-आप शुरू होगा)।
-7. Build पूरा होने पर workflow run खोलें।
-8. नीचे **Artifacts** में `pharma-ai-debug-apk` डाउनलोड करें।
-9. ZIP खोलकर `app-debug.apk` पर टैप करें। Android पूछे तो browser/files app के लिए “Install unknown apps” अनुमति दें।
-
-## जरूरी बातें
-
-- यह **debug APK** है, शुरुआती फोन परीक्षण के लिए। Play Store/release signing अभी सेट नहीं है।
-- अभी ऐप का UI और demo flows package किए गए हैं। Photo-to-Bill में असली Gemini Vision API नहीं जुड़ी है; source code में sample detections/simulation है।
-- Firebase Auth/Firestore/Cloud Functions भी इस package में configured नहीं हैं। इसीलिए इसे अभी production pharmacy billing/data storage के लिए इस्तेमाल न करें।
-- ऐप में demo store/customer/medicine data है। असली ग्राहक या मरीज का डेटा इसमें न डालें।
-- API key या password को source code या GitHub repository में न डालें।
-- Build पहली बार fail हो तो GitHub Actions में लाल error वाली आखिरी lines का screenshot भेजें।
-
-## Project structure
-
-- `src/App.jsx` — आपका मूल React ऐप
-- `src/main.jsx` — React entry point
-- `src/index.css`, `tailwind.config.js`, `postcss.config.js` — styling
-- `vite.config.js`, `package.json` — web build setup
-- `capacitor.config.json` — Android wrapper settings
-- `.github/workflows/build-android.yml` — cloud APK build workflow
+## जरूरी सीमाएं
+- यह APK अभी दिए गए React UI को Android ऐप में लपेटती है।
+- मौजूदा कोड में फोटो पहचान Gemini का असली API नहीं है; वह demo/simulated detection है।
+- Firestore/Firebase sync, वास्तविक cloud database, login, और production billing backend इस प्रोजेक्ट में configure नहीं हैं।
+- डेमो डेटा को असली ग्राहक/दवा/बिलिंग रिकॉर्ड के रूप में इस्तेमाल न करें। वास्तविक फार्मेसी उपयोग से पहले backend, सुरक्षा, GST और दवा-स्टॉक नियमों का परीक्षण जरूरी है।
+- यह GitHub Actions से बनने वाली unsigned debug APK है, Play Store release के लिए signed release build अलग से चाहिए।

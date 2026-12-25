@@ -2,5 +2,6 @@
   "appId": "com.pharmaai.app",
   "appName": "PHARMA AI",
   "webDir": "dist",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
 }
