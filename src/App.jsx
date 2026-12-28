@@ -31,7 +31,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
-import { auth } from './firebase';
+import { auth } from './firebase.js';
 
 // ============================================================================
 // PHARMA AI – SINGLE-FILE INTERACTIVE WEB APPLICATION
