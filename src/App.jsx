@@ -327,7 +327,27 @@ export default function App() {
 
   const fileInputRef = useRef(null);
   const t = TRANSLATIONS[lang];
+  // Firebase Authentication State
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authMode, setAuthMode] = useState('login');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState('');
 
+  useEffect(() => {
+    if (!auth) {
+      setAuthLoading(false);
+      return;
+    }
+
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+      setAuthLoading(false);
+    });
+
+    return unsubscribe;
+  }, []);
   // Derived KPI metrics
   const metrics = useMemo(() => {
     const today = '2026-12-24';
