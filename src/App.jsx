@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   LayoutDashboard,
   Camera,
@@ -30,6 +30,8 @@ import {
   ChevronRight,
   RefreshCw,
 } from 'lucide-react';
+import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
+import { auth } from './firebase';
 
 // ============================================================================
 // PHARMA AI – SINGLE-FILE INTERACTIVE WEB APPLICATION
