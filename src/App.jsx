@@ -764,6 +764,13 @@ export default function App() {
             <Languages className="w-3.5 h-3.5" />
             {lang === 'en' ? 'हिन्दी' : 'English'}
           </button>
+          <button
+  type="button"
+  onClick={handleLogout}
+  className="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-semibold"
+>
+  Logout
+</button>
         </div>
       </header>
 
