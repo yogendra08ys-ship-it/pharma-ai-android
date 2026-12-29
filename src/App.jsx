@@ -348,6 +348,35 @@ export default function App() {
 
     return unsubscribe;
   }, []);
+    const handleAuthSubmit = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    try {
+      if (authMode === 'register') {
+        await createUserWithEmailAndPassword(auth, authEmail.trim(), authPassword);
+      } else {
+        await signInWithEmailAndPassword(auth, authEmail.trim(), authPassword);
+      }
+    } catch (err) {
+      const code = err?.code || '';
+      const isHi = lang === 'hi';
+      if (code.includes('invalid-credential') || code.includes('user-not-found') || code.includes('wrong-password')) {
+        setAuthError(isHi ? 'ईमेल या पासवर्ड गलत है।' : 'Invalid email or password.');
+      } else if (code.includes('email-already-in-use')) {
+        setAuthError(isHi ? 'यह ईमेल पहले से रजिस्टर है।' : 'Email is already registered.');
+      } else if (code.includes('weak-password')) {
+        setAuthError(isHi ? 'पासवर्ड कम से कम 6 अक्षरों का रखें।' : 'Password must be at least 6 characters.');
+      } else {
+        setAuthError(err?.message || (isHi ? 'लॉगिन/रजिस्टर में समस्या आई।' : 'Authentication failed.'));
+      }
+    }
+  };
+
+  const handleLogout = async () => {
+    setAuthError('');
+    await signOut(auth);
+  };
+  
   // Derived KPI metrics
   const metrics = useMemo(() => {
     const today = '2026-12-24';
@@ -587,6 +616,85 @@ export default function App() {
       .flatMap((m) =>
         m.batches.map(
           (b) =>
+              if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-emerald-900 font-medium">
+        {lang === 'hi' ? 'लॉगिन स्थिति जाँची जा रही है...' : 'Checking authentication...'}
+      </div>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <form
+          onSubmit={handleAuthSubmit}
+          className="w-full max-w-md bg-white border border-emerald-200 rounded-2xl p-6 space-y-4 shadow-sm"
+        >
+          <div className="text-center space-y-1">
+            <h1 className="text-2xl font-bold text-emerald-950">PHARMA AI</h1>
+            <p className="text-sm text-slate-600">
+              {authMode === 'register'
+                ? (lang === 'hi' ? 'नया मेडिकल स्टोर रजिस्टर करें' : 'Register New Medical Store')
+                : (lang === 'hi' ? 'अपने स्टोर अकाउंट में लॉगिन करें' : 'Sign in to your Store Account')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+            <button
+              type="button"
+              onClick={() => { setAuthMode('login'); setAuthError(''); }}
+              className={`py-2 rounded-lg text-sm font-medium ${authMode === 'login' ? 'bg-emerald-900 text-white' : 'text-slate-700'}`}
+            >
+              {lang === 'hi' ? 'लॉगिन' : 'Login'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setAuthMode('register'); setAuthError(''); }}
+              className={`py-2 rounded-lg text-sm font-medium ${authMode === 'register' ? 'bg-emerald-900 text-white' : 'text-slate-700'}`}
+            >
+              {lang === 'hi' ? 'रजिस्टर' : 'Register'}
+            </button>
+          </div>
+
+          <input
+            type="email"
+            required
+            value={authEmail}
+            onChange={(e) => setAuthEmail(e.target.value)}
+            placeholder={lang === 'hi' ? 'ईमेल पता' : 'Email address'}
+            className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+          />
+
+          <input
+            type="password"
+            required
+            minLength={6}
+            value={authPassword}
+            onChange={(e) => setAuthPassword(e.target.value)}
+            placeholder={lang === 'hi' ? 'पासवर्ड (कम से कम 6 अक्षर)' : 'Password (min 6 chars)'}
+            className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+          />
+
+          {authError && (
+            <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5">
+              {authError}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-medium py-2.5 rounded-xl text-sm"
+          >
+            {authMode === 'register'
+              ? (lang === 'hi' ? 'अकाउंट बनाएं' : 'Create Account')
+              : (lang === 'hi' ? 'लॉगिन करें' : 'Login')}
+          </button>
+        </form>
+      </div>
+    );
+  }
+  
             `${m.id},"${m.brandName}","${m.genericName}","${m.strength}",${m.dosageForm},${m.hsn},${m.gstRate},${b.batchNo},${b.expiry},${b.mrp},${b.rate},${b.qty}`
         )
       )
