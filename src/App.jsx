@@ -616,7 +616,36 @@ export default function App() {
       .flatMap((m) =>
         m.batches.map(
           (b) =>
-              if (authLoading) {
+  
+            `${m.id},"${m.brandName}","${m.genericName}","${m.strength}",${m.dosageForm},${m.hsn},${m.gstRate},${b.batchNo},${b.expiry},${b.mrp},${b.rate},${b.qty}`
+        )
+      )
+      .join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pharma-ai-inventory.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const navItems = [
+    { id: 'dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
+    { id: 'photoToBill', label: t.nav.photoToBill, icon: Camera, badge: 'AI' },
+    { id: 'newBill', label: t.nav.newBill, icon: Receipt, badge: cart.length || null },
+    { id: 'inventory', label: t.nav.inventory, icon: Package },
+    { id: 'purchases', label: t.nav.purchases, icon: Layers },
+    { id: 'suppliers', label: t.nav.suppliers, icon: Truck },
+    { id: 'customers', label: t.nav.customers, icon: Users },
+    { id: 'reports', label: t.nav.reports, icon: BarChart3 },
+    { id: 'settings', label: t.nav.settings, icon: Settings },
+  ];
+
+  const filteredMedicines = medicines.filter((m) =>
+    `${m.brandName} ${m.genericName} ${m.strength}`.toLowerCase().includes(invSearch.toLowerCase())
+  );
+    if (authLoading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center text-emerald-900 font-medium">
         {lang === 'hi' ? 'लॉगिन स्थिति जाँची जा रही है...' : 'Checking authentication...'}
@@ -695,34 +724,6 @@ export default function App() {
     );
   }
   
-            `${m.id},"${m.brandName}","${m.genericName}","${m.strength}",${m.dosageForm},${m.hsn},${m.gstRate},${b.batchNo},${b.expiry},${b.mrp},${b.rate},${b.qty}`
-        )
-      )
-      .join('\n');
-    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'pharma-ai-inventory.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const navItems = [
-    { id: 'dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { id: 'photoToBill', label: t.nav.photoToBill, icon: Camera, badge: 'AI' },
-    { id: 'newBill', label: t.nav.newBill, icon: Receipt, badge: cart.length || null },
-    { id: 'inventory', label: t.nav.inventory, icon: Package },
-    { id: 'purchases', label: t.nav.purchases, icon: Layers },
-    { id: 'suppliers', label: t.nav.suppliers, icon: Truck },
-    { id: 'customers', label: t.nav.customers, icon: Users },
-    { id: 'reports', label: t.nav.reports, icon: BarChart3 },
-    { id: 'settings', label: t.nav.settings, icon: Settings },
-  ];
-
-  const filteredMedicines = medicines.filter((m) =>
-    `${m.brandName} ${m.genericName} ${m.strength}`.toLowerCase().includes(invSearch.toLowerCase())
-  );
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
